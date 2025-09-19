@@ -1,0 +1,6 @@
+@Innovator_s_Hub_HostAddress = http://localhost:5053
+
+GET {{Innovator_s_Hub_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

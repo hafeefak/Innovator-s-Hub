@@ -1,0 +1,68 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+	  <RootNamespace>InnovatorsHub</RootNamespace>
+	  <AssemblyName>InnovatorsHub</AssemblyName>
+
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Service\NewFolder1\**" />
+    <Compile Remove="Service\NewFolder2\**" />
+    <Compile Remove="Service\NewFolder3\**" />
+    <Compile Remove="Service\NewFolder4\**" />
+    <Compile Remove="Service\NewFolder5\**" />
+    <Compile Remove="Service\NewFolder6\**" />
+    <Compile Remove="Service\NewFolder7\**" />
+    <Compile Remove="Service\NewFolder\**" />
+    <Content Remove="Service\NewFolder1\**" />
+    <Content Remove="Service\NewFolder2\**" />
+    <Content Remove="Service\NewFolder3\**" />
+    <Content Remove="Service\NewFolder4\**" />
+    <Content Remove="Service\NewFolder5\**" />
+    <Content Remove="Service\NewFolder6\**" />
+    <Content Remove="Service\NewFolder7\**" />
+    <Content Remove="Service\NewFolder\**" />
+    <EmbeddedResource Remove="Service\NewFolder1\**" />
+    <EmbeddedResource Remove="Service\NewFolder2\**" />
+    <EmbeddedResource Remove="Service\NewFolder3\**" />
+    <EmbeddedResource Remove="Service\NewFolder4\**" />
+    <EmbeddedResource Remove="Service\NewFolder5\**" />
+    <EmbeddedResource Remove="Service\NewFolder6\**" />
+    <EmbeddedResource Remove="Service\NewFolder7\**" />
+    <EmbeddedResource Remove="Service\NewFolder\**" />
+    <None Remove="Service\NewFolder1\**" />
+    <None Remove="Service\NewFolder2\**" />
+    <None Remove="Service\NewFolder3\**" />
+    <None Remove="Service\NewFolder4\**" />
+    <None Remove="Service\NewFolder5\**" />
+    <None Remove="Service\NewFolder6\**" />
+    <None Remove="Service\NewFolder7\**" />
+    <None Remove="Service\NewFolder\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="Service\Investor.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AutoMapper.Extensions.Microsoft.DependencyInjection" Version="12.0.1" />
+    <PackageReference Include="BCrypt.Net-Next" Version="4.0.3" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="8.0.8" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="9.0.9" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="9.0.9">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="9.0.9" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="9.0.9">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="9.0.4" />
+  </ItemGroup>
+
+</Project>
