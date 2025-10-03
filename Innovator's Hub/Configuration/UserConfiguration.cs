@@ -30,9 +30,7 @@ namespace Innovator_s_Hub.Configurations
                    .IsRequired()
                    .HasMaxLength(50);
 
-            builder.Property(u => u.Status)
-                   .IsRequired()
-                   .HasMaxLength(50);
+            
 
             builder.HasMany(u => u.Ideas)
                    .WithOne(i => i.User)
@@ -60,6 +58,10 @@ namespace Innovator_s_Hub.Configurations
                    .WithOne(m => m.ToUser)
                    .HasForeignKey(m => m.ToUserId)
                    .OnDelete(DeleteBehavior.Restrict);
+            builder.HasKey(u => u.Id);
+            builder.Property(u => u.Username).IsRequired().HasMaxLength(100);
+            builder.Property(u => u.Email).IsRequired();
+            builder.Property(u => u.IsBlocked).HasDefaultValue(false);
         }
     }
 }

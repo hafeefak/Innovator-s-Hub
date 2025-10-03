@@ -23,7 +23,7 @@ namespace Innovator_s_Hub.Services
             _mapper = mapper;
         }
 
-  
+
         public async Task<UserResponseDto> RegisterAsync(UserRegisterDto dto)
         {
             if (await _db.Users.AnyAsync(u => u.Email == dto.Email))
@@ -32,17 +32,23 @@ namespace Innovator_s_Hub.Services
             var user = _mapper.Map<User>(dto);
             user.PasswordHash = BCrypt.Net.BCrypt.HashPassword(dto.Password);
 
-            if (dto.Role != "Investor" && dto.Role != "Entrepreneur" && dto.Role != "Admin")
+            if (dto.Role == "Investor" || dto.Role == "Entrepreneur" || dto.Role == "Admin")
+            {
+                user.Role = dto.Role;
+            }
+            else
+            {
                 user.Role = "Investor";
+            }
 
             _db.Users.Add(user);
             await _db.SaveChangesAsync();
 
-          
             return _mapper.Map<UserResponseDto>(user);
         }
 
-        
+
+
         public async Task<UserResponseDto> LoginAsync(UserLoginDto dto)
         {
             var user = await _db.Users.FirstOrDefaultAsync(u => u.Email == dto.Email);

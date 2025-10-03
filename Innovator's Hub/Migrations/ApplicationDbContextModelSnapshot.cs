@@ -22,6 +22,37 @@ namespace InnovatorsHub.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("Innovator_s_Hub.Models.ChatSession", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("EntrepreneurId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("IdeaId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("InvestorId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EntrepreneurId");
+
+                    b.HasIndex("IdeaId");
+
+                    b.HasIndex("InvestorId");
+
+                    b.ToTable("ChatSessions");
+                });
+
             modelBuilder.Entity("Innovator_s_Hub.Models.Idea", b =>
                 {
                     b.Property<int>("Id")
@@ -36,10 +67,13 @@ namespace InnovatorsHub.Migrations
 
                     b.Property<string>("Category")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
                     b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("datetime2");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime2")
+                        .HasDefaultValueSql("GETUTCDATE()");
 
                     b.Property<string>("Description")
                         .IsRequired()
@@ -47,15 +81,19 @@ namespace InnovatorsHub.Migrations
 
                     b.Property<string>("Status")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("nvarchar(max)")
+                        .HasDefaultValue("Pending");
 
                     b.Property<string>("Tags")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
 
                     b.Property<string>("Title")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
 
                     b.Property<int>("UserId")
                         .HasColumnType("int");
@@ -99,9 +137,13 @@ namespace InnovatorsHub.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<int>("ChatSessionId")
+                        .HasColumnType("int");
+
                     b.Property<string>("Content")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
 
                     b.Property<int>("FromUserId")
                         .HasColumnType("int");
@@ -113,6 +155,8 @@ namespace InnovatorsHub.Migrations
                         .HasColumnType("int");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("ChatSessionId");
 
                     b.HasIndex("FromUserId");
 
@@ -158,6 +202,11 @@ namespace InnovatorsHub.Migrations
                         .HasMaxLength(150)
                         .HasColumnType("nvarchar(150)");
 
+                    b.Property<bool>("IsBlocked")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(false);
+
                     b.Property<string>("PasswordHash")
                         .IsRequired()
                         .HasMaxLength(200)
@@ -168,15 +217,10 @@ namespace InnovatorsHub.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
-                    b.Property<string>("Status")
-                        .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
-
                     b.Property<string>("Username")
                         .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
                     b.HasKey("Id");
 
@@ -184,6 +228,33 @@ namespace InnovatorsHub.Migrations
                         .IsUnique();
 
                     b.ToTable("Users", (string)null);
+                });
+
+            modelBuilder.Entity("Innovator_s_Hub.Models.ChatSession", b =>
+                {
+                    b.HasOne("User", "Entrepreneur")
+                        .WithMany("EntrepreneurChatSessions")
+                        .HasForeignKey("EntrepreneurId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Innovator_s_Hub.Models.Idea", "Idea")
+                        .WithMany("ChatSessions")
+                        .HasForeignKey("IdeaId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("User", "Investor")
+                        .WithMany("InvestorChatSessions")
+                        .HasForeignKey("InvestorId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Entrepreneur");
+
+                    b.Navigation("Idea");
+
+                    b.Navigation("Investor");
                 });
 
             modelBuilder.Entity("Innovator_s_Hub.Models.Idea", b =>
@@ -220,6 +291,12 @@ namespace InnovatorsHub.Migrations
 
             modelBuilder.Entity("Innovator_s_Hub.Models.Message", b =>
                 {
+                    b.HasOne("Innovator_s_Hub.Models.ChatSession", "ChatSession")
+                        .WithMany("Messages")
+                        .HasForeignKey("ChatSessionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.HasOne("User", "FromUser")
                         .WithMany("SentMessages")
                         .HasForeignKey("FromUserId")
@@ -231,6 +308,8 @@ namespace InnovatorsHub.Migrations
                         .HasForeignKey("ToUserId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
+
+                    b.Navigation("ChatSession");
 
                     b.Navigation("FromUser");
 
@@ -258,8 +337,15 @@ namespace InnovatorsHub.Migrations
                     b.Navigation("Investor");
                 });
 
+            modelBuilder.Entity("Innovator_s_Hub.Models.ChatSession", b =>
+                {
+                    b.Navigation("Messages");
+                });
+
             modelBuilder.Entity("Innovator_s_Hub.Models.Idea", b =>
                 {
+                    b.Navigation("ChatSessions");
+
                     b.Navigation("Likes");
 
                     b.Navigation("Saves");
@@ -267,7 +353,11 @@ namespace InnovatorsHub.Migrations
 
             modelBuilder.Entity("User", b =>
                 {
+                    b.Navigation("EntrepreneurChatSessions");
+
                     b.Navigation("Ideas");
+
+                    b.Navigation("InvestorChatSessions");
 
                     b.Navigation("Likes");
 

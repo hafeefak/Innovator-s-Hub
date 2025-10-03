@@ -44,6 +44,9 @@ builder.Services.AddAutoMapper(typeof(AutoMapperProfile));
 
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IInvestorService, InvestorService>();
+builder.Services.AddScoped<EntrepreneurService>();
+builder.Services.AddScoped<IAdminService, AdminService>();
+
 
 var key = builder.Configuration["Jwt:Key"];
 var issuer = builder.Configuration["Jwt:Issuer"];
